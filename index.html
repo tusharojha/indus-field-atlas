@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Indus Valley · A playable field atlas</title>
+<meta name="description" content="Walk the Great Bath, investigate a bead workshop and solve 22 archaeology missions across the Indus world. Play free in your browser.">
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-UYurwOQh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Di6zqgpG.css">
+<link rel="preload" as="image" href="./assets/course-brick-n.webp">
+<link rel="preload" as="image" href="./assets/course-brick-r.webp">
+<link rel="preload" as="image" href="./assets/course-brick.webp">
+<link rel="preload" as="image" href="./assets/course-paving-n.webp">
+<link rel="preload" as="image" href="./assets/course-paving-r.webp">
+<link rel="preload" as="image" href="./assets/course-paving.webp">
+<link rel="preload" as="image" href="./assets/course-stone-n.webp">
+<link rel="preload" as="image" href="./assets/course-stone-r.webp">
+<link rel="preload" as="image" href="./assets/course-stone.webp">
+<link rel="preload" as="image" href="./assets/elevation.png">
+<link rel="preload" as="image" href="./assets/ground.png">
+<link rel="preload" as="image" href="./assets/noise.webp">
+<link rel="preload" as="image" href="./assets/ph-clay-n.webp">
+<link rel="preload" as="image" href="./assets/ph-clay-r.webp">
+<link rel="preload" as="image" href="./assets/ph-clay.webp">
+<link rel="preload" as="image" href="./assets/ph-earth-n.webp">
+<link rel="preload" as="image" href="./assets/ph-earth-r.webp">
+<link rel="preload" as="image" href="./assets/ph-earth.webp">
+<link rel="preload" as="image" href="./assets/ph-silt-n.webp">
+<link rel="preload" as="image" href="./assets/ph-silt-r.webp">
+<link rel="preload" as="image" href="./assets/ph-silt.webp">
+<link rel="preload" as="image" href="./assets/ph-timber-n.webp">
+<link rel="preload" as="image" href="./assets/ph-timber-r.webp">
+<link rel="preload" as="image" href="./assets/ph-timber.webp">
+<link rel="preload" as="image" href="./assets/ph-wall-n.webp">
+<link rel="preload" as="image" href="./assets/ph-wall-r.webp">
+<link rel="preload" as="image" href="./assets/ph-wall.webp">
+<link rel="preload" as="image" href="./assets/relief.webp">
+</head>
+<body>
+<canvas id="world" aria-label="Interactive three-dimensional site"></canvas>
+<div id="shade"></div><div id="dust"></div>
+<div id="pins"></div><button id="beacon" hidden></button>
+<button id="houses" title="Visit the residential quarter with proposed roofs (B)"></button>
+<header>
+<div id="brand">
+<svg width="43" height="43" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="42" height="42" rx="6"/><path d="M9 8l3 6 3-6m-3 6v2m7-7 6 6m0-6-6 6m12-6v6m-3-6 3 2 3-2m4 0v6M7 19h32M10 35q1-3 0-7l-2-4m2 4 3-3c6-2 10 3 14-2l2-1q3-1 5 2l4 4-3 2-4-2-3 3 1 6h-3l-3-7q-5 2-8 0l-2 7h-3Zm22-12 6-2m-10 3-1 3m-10 4 1 5m5-6-1 6"/></svg>
+<div>Indus Valley<small>Field Atlas</small></div></div>
+<div id="compass"><div></div><i></i></div>
+<nav>
+<button id="tools" title="Field tools" aria-label="Field tools"><i data-icon="tools"></i></button>
+<button id="departures" aria-label="Places and travel" title="Places and travel (X)"><i data-icon="pin"></i><span>Places</span><kbd>X</kbd></button>
+<button id="region" title="Free travel (G)" aria-label="Free travel"><i data-icon="compass"></i><span>Roam</span><kbd>G</kbd></button>
+<button id="map" aria-label="Map" title="Regional map (M)"><i data-icon="map"></i><span>Map</span><kbd>M</kbd></button>
+<button id="life" title="Daily life (H)" aria-label="Daily life"><i data-icon="person"></i><span>Daily life</span></button>
+<button id="finds" aria-label="Artifacts" title="Artifact collection (I)"><i data-icon="pot"></i><span>Artifacts</span></button>
+<button id="sky" title="Sky and weather (O)" aria-label="Sky and weather"><i data-icon="sky"></i><span id="skyLabel">Golden hour</span></button>
+<button id="sound" title="Sound effects" aria-label="Sound effects"></button>
+<button id="settings" title="Stats and quality (P)" aria-label="Settings"><i data-icon="gear"></i></button>
+</nav></header>
+<button id="reels" aria-label="Daily life films and challenges" title="Films and challenges (Y)"></button>
+<button id="journal" title="Missions and collection (J)" aria-label="Field journal"></button><div id="navigator"><button id="local" title="Local plan (N)" aria-label="Local plan"><canvas id="radar" width="340" height="340"></canvas><span>Local plan <kbd>N</kbd></span></button>
+<button id="aerial" title="Bird’s-eye view (V)" aria-label="Bird’s-eye view"><i data-icon="aerial"></i> <span>Overview</span><kbd>V</kbd></button><button id="follow" title="Follow camera (F)" aria-label="Follow camera"><i data-icon="person"></i><span>Follow</span><kbd>F</kbd></button></div>
+<canvas id="channels"></canvas><div id="stations"></div>
+<div id="trip"><small>Free travel · modern relief</small><b id="highName"></b><span id="highDist"></span>
+<progress id="travelProgress" max="1"></progress><div><button id="landHere">Walk here <kbd>G</kbd></button><button id="pauseTrip">Pause</button><button id="skipTrip">Arrive</button></div>
+<small id="rangeCoords"></small></div>
+<button id="touchE" aria-label="Interact">E</button>
+<button id="trackNext" hidden></button><button id="objective" title="Track clue"></button><div id="count"></div>
+<div id="targetInfo"></div><div id="reticle"></div><div id="hover"></div>
+<div id="site"><div id="place"></div><h1></h1><button id="change"><i data-icon="compass"></i> Sections <i data-icon="down"></i></button><button id="about"><i data-icon="book"></i> Site notes</button></div>
+<button id="inhabit" hidden></button><div id="modes"><button id="era"><i data-icon="layers"></i><span>Excavated Reality</span><kbd>T</kbd></button><button id="lens"><i data-icon="lens"></i><span>Lenses</span><kbd>L</kbd></button></div>
+<div id="panel"></div>
+<div id="notice"></div><div id="stick"><i></i></div>
+<footer><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move &nbsp; <kbd>Shift</kbd> Sprint &nbsp; <kbd>E</kbd> Inspect &nbsp; <kbd>F</kbd> Camera <button id="help" title="Controls">?</button></div><small>Interpretive geometry · <button id="method">Evidence notes</button></small></footer>
+<div id="cover"><section><small>Archaeological field atlas</small><b>Indus Valley</b><span>Preparing your expedition…</span><i></i></section></div>
+</body></html>
